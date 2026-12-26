@@ -7,10 +7,8 @@ import {
   Tabs,
   Tab,
   Card,
-  CardContent,
   Avatar,
   Divider,
-  TextField,
   useTheme,
   Chip,
 } from "@mui/material";
@@ -22,7 +20,7 @@ import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
 import FinishedOrders from "./FinishedOrders";
 import "../../../css/order.css";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { setPausedOrders, setProcessOrders, setFinishedOrders } from "./slice";
 import { Order, OrderInquiry } from "../../../lib/types/orders";
@@ -46,7 +44,7 @@ export default function OrdersPage() {
   const { orderBuilder, authMember } = useGlobals();
   const history = useHistory();
   const [value, setValue] = useState("1");
-  const [orderInquery, setOrderInquery] = useState<OrderInquiry>({
+  const [orderInquery] = useState<OrderInquiry>({
     page: 1,
     limit: 5,
     orderStatus: OrderStatus.PAUSE,

@@ -1,24 +1,21 @@
 import React, { useEffect, useState } from "react";
-import { Container, Stack, Box, Typography, Button, TextField, useTheme, Chip, Divider } from "@mui/material";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Container, Stack, Box, Typography, Button, TextField, useTheme, Chip } from "@mui/material";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import LanguageIcon from "@mui/icons-material/Language";
 import BookIcon from "@mui/icons-material/Book";
 import BusinessIcon from "@mui/icons-material/Business";
 import Rating from "@mui/material/Rating";
-import { ProductLanguage } from "../../../lib/enums/product.enum";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/navigation";
 import "swiper/css/thumbs";
-import { FreeMode, Navigation, Thumbs } from "swiper";
 
 import { Dispatch } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
 import { setRestaurant, setChosenProduct } from "./slice";
 import { createSelector } from "reselect";
-import { retrieveRestaurant, retrieveChosenProduct } from "./selector";
+import { retrieveChosenProduct } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { useParams } from "react-router-dom";
 import ProductService from "../../services/ProductService";
@@ -42,13 +39,6 @@ const chosenProductRetriever = createSelector(
   })
 );
 
-const restaurantRetriever = createSelector(
-  retrieveRestaurant,
-  (restaurant) => ({
-    restaurant,
-  })
-);
-
 interface ChosenProductProps {
   onAdd: (item: CartItem) => void;
 }
@@ -58,7 +48,6 @@ export default function ChosenProduct(props: ChosenProductProps) {
   const { productId } = useParams<{ productId: string }>();
   const { setRestaurant, setChosenProduct } = actionDispatch(useDispatch());
   const { chosenProduct } = useSelector(chosenProductRetriever);
-  const { restaurant } = useSelector(restaurantRetriever);
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState<"details" | "info">("details");
   const theme = useTheme();

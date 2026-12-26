@@ -1,7 +1,6 @@
 import {
   Box,
   Container,
-  Stack,
   Typography,
   Card,
   CardContent,

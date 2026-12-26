@@ -1,8 +1,6 @@
 import Swal from "sweetalert2";
 import { Messages } from "./config";
 
-const appleFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
-
 const modernToastConfig = {
   toast: true,
   position: "top-end" as const,

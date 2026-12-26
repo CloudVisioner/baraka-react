@@ -2,11 +2,9 @@ import React, { useState, useEffect } from "react";
 import { Box, Container, Typography, Button } from "@mui/material";
 import { useHistory } from "react-router-dom";
 import { useTheme } from "@mui/material/styles";
-import { normalizeImagePath, serverApi } from "../../../lib/config";
+import { normalizeImagePath } from "../../../lib/config";
 import ProductService from "../../services/ProductService";
-import { Product } from "../../../lib/types/product";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import axios from "axios";
 
 const appleFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif";
 

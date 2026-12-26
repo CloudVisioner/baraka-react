@@ -22,23 +22,6 @@ import { serverApi } from "../../../lib/config";
 
 const appleFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
 
-// Event types for community events
-type EventType = "author-talk" | "book-club" | "story-time" | "workshop" | "reading-challenge" | "other";
-
-// Detailed event descriptions (can be extended with backend data)
-const eventDetails: Record<
-  string,
-  { title: string; description: string; fullDescription: string }
-> = {
-  // Default fallback
-  default: {
-    title: "Community Event",
-    description: "Join us for this exciting community event at Baraka Books.",
-    fullDescription:
-      "Join us for this exciting community event at Baraka Books. Experience the joy of reading and discover new perspectives through engaging discussions and community connections.",
-  },
-};
-
 export default function Events() {
   const theme = useTheme();
   const [events, setEvents] = useState<Event[]>([]);
@@ -83,14 +66,6 @@ export default function Events() {
         htmlElement.style.position = "";
       }
     }, 100);
-  };
-
-  const getEventDetail = (title: string) => {
-    return eventDetails[title] || eventDetails.default || {
-      title,
-      description: "",
-      fullDescription: "Join us for this exciting community event at Baraka Books. Experience the joy of reading and discover new perspectives through engaging discussions and community connections.",
-    };
   };
 
   // Check scroll position to show/hide arrows

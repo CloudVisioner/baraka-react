@@ -5,10 +5,8 @@ import {
   Card,
   CardContent,
   Container,
-  IconButton,
   Rating,
   Stack,
-  TextField,
   Typography,
   useTheme,
 } from "@mui/material";
@@ -66,7 +64,6 @@ export default function Products(props: ProductPageProps) {
   const [totalPages, setTotalPages] = useState<number>(1);
   const [hasReachedEnd, setHasReachedEnd] = useState<boolean>(false);
   const productsSectionRef = useRef<HTMLDivElement>(null);
-  const cartIconRef = useRef<HTMLElement | null>(null);
   const history = useHistory();
   const theme = useTheme();
 
@@ -222,10 +219,6 @@ export default function Products(props: ProductPageProps) {
     // No need to force focus elsewhere
   };
 
-  const chooseDishHandler = (id: string) => {
-    history.push(`/products/${id}`);
-  };
-
   const handleAddToBasket = (product: Product, event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     
@@ -274,10 +267,6 @@ export default function Products(props: ProductPageProps) {
 
   const handleEditorPickClick = (id: string) => {
     history.push(`/products/${id}`);
-  };
-
-  const getAuthor = (product: Product): string => {
-    return product.productAuthor || "Featured Author";
   };
 
   const getEditorialNote = (product: Product): string => {
@@ -818,7 +807,6 @@ export default function Products(props: ProductPageProps) {
           >
             {editorPicks.map((product) => {
               const imagePath = normalizeImagePath(product.productImages?.[0]);
-              const author = getAuthor(product);
               const editorialNote = getEditorialNote(product);
               const rating = Math.min(5, Math.max(4, (product.productViews / 100) + 4));
 

@@ -15,7 +15,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import moment from "moment";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
-import { retrieveFinishedOrders, retrievePausedOrders } from "./selector";
+import { retrieveFinishedOrders } from "./selector";
 import { Product } from "../../../lib/types/product";
 import { normalizeImagePath } from "../../../lib/config";
 import { Order, OrderItem } from "../../../lib/types/orders";

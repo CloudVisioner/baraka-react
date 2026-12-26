@@ -15,8 +15,6 @@ import {
 import TabPanel from "@mui/lab/TabPanel";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
@@ -29,11 +27,7 @@ import { sweetErrorHandling, sweetConfirmDialog } from "../../../lib/sweetAlert"
 import Swal from "sweetalert2";
 import { OrderStatus } from "../../../lib/enums/order.enum";
 import { useGlobals } from "../../hooks/useGlobal";
-import { useHistory } from "react-router-dom";
 import OrderService from "../../services/OrderService";
-import moment from "moment";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import CancelIcon from "@mui/icons-material/Cancel";
 
 const appleFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
 const pausedOrdersRetriever = createSelector(
@@ -46,10 +40,8 @@ interface PausedOrdersProps {
 }
 
 export default function PausedOrders(props: PausedOrdersProps) {
-  const { setValue } = props;
   const { authMember, setOrderBuilder } = useGlobals();
   const { pausedOrders } = useSelector(pausedOrdersRetriever);
-  const history = useHistory();
   const [uploadingOrderId, setUploadingOrderId] = useState<string | null>(null);
   const [paymentImages, setPaymentImages] = useState<Record<string, string>>({}); // Preview URLs
   const [selectedFiles, setSelectedFiles] = useState<Record<string, File>>({}); // Selected files (not uploaded yet)
@@ -261,14 +253,6 @@ export default function PausedOrders(props: PausedOrdersProps) {
   const handleDragOver = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault();
     e.stopPropagation();
-  };
-
-  const removePaymentImage = (orderId: string) => {
-    setPaymentImages(prev => {
-      const newState = { ...prev };
-      delete newState[orderId];
-      return newState;
-    });
   };
 
   const theme = useTheme();

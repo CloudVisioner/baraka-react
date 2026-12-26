@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { IconButton, Box, useTheme } from "@mui/material";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 
-const appleFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
-
 export default function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
   const theme = useTheme();

@@ -36,8 +36,6 @@ export default function HomeNavbar(props: HomeNavbarProps) {
     onRemove,
     onDelete,
     onDeleteAll,
-    setSignupOpen,
-    setLoginOpen,
     handleLogoutClick,
     anchorEl,
     handleCloseLogout,
