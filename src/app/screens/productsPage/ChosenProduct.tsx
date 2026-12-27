@@ -61,7 +61,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
 
     const member = new MemberService();
     member
-      .getRestaurant()
+      .getSeller()
       .then((data) => setRestaurant(data))
       .catch(() => {});
   }, []);

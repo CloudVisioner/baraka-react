@@ -1,6 +1,9 @@
-# Builds the production image and pushes it to GitHub Container Registry.
-# The server only pulls it. Runs on a push to master, or by hand (Actions tab).
-name: Publish image
+# Builds the storefront (React build served by nginx) and pushes it to GitHub Container Registry (GHCR).
+# The server only pulls it. Runs on a push to master, or by hand (Actions tab -> Run workflow).
+# Image: ghcr.io/cloudvisioner/baraka-web  (tags: latest and the commit id)
+# The API address is baked into the build. Default https://baraka.best (same site: nginx sends the API paths to the backend).
+# To change it without editing this file: repository variable REACT_APP_API_URL.
+name: Publish web image
 
 on:
   push:
@@ -34,4 +37,4 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            REACT_APP_API_URL=https://baraka.best
+            REACT_APP_API_URL=${{ vars.REACT_APP_API_URL || 'https://baraka.best' }}
