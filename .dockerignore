@@ -1,0 +1,12 @@
+.env
+.env.*
+node_modules
+build
+.git
+*.log
+*.md
+.DS_Store
+Dockerfile
+.dockerignore
+deploy.sh
+process.config.js
