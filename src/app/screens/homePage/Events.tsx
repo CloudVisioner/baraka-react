@@ -22,6 +22,31 @@ import { serverApi } from "../../../lib/config";
 
 const appleFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
 
+// Events added by the content seed are examples, not real ones.
+const isSample = (event: Event) => event.img.startsWith("events/seed-");
+
+const sampleLabel = (
+  <Box
+    component="span"
+    sx={{
+      position: "absolute",
+      top: 12,
+      left: 12,
+      zIndex: 1,
+      padding: "3px 10px",
+      borderRadius: "999px",
+      backgroundColor: "rgba(255, 255, 255, 0.95)",
+      border: "1px solid rgba(0, 0, 0, 0.12)",
+      color: "#1D1D1F",
+      fontFamily: appleFont,
+      fontSize: "12px",
+      fontWeight: 600,
+    }}
+  >
+    Sample event
+  </Box>
+);
+
 export default function Events() {
   const theme = useTheme();
   const [events, setEvents] = useState<Event[]>([]);
@@ -260,6 +285,7 @@ export default function Events() {
                   position: "relative",
                 }}
               >
+                {isSample(event) && sampleLabel}
                 <Box
                   component="img"
                   src={event.img.startsWith('http') ? event.img : `${serverApi}/uploads/${event.img}`}
@@ -669,6 +695,8 @@ export default function Events() {
             >
               <CloseIcon sx={{ fontSize: "20px", color: "#1D1D1F" }} />
             </IconButton>
+
+            {isSample(selectedEvent) && sampleLabel}
 
             {/* Event Image */}
             <CardMedia
